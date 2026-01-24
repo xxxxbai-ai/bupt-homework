@@ -1,0 +1,21 @@
+/*
+ ** Programmer: zsd@bupt (blacketzsd AT qq dot com) 2013/06/01
+ ** Modifier:   cyd@bupt (cyd AT bupt dot edu dot cn) 2015/02/07
+ */
+ege图形库的输入增强函数包括两个文件：
+EgeInput.h
+EgeInput.cpp
+
+其中包括5个函数，是为了帮助C语言初学者解决数字字符输入解析的问题
+
+如果要使用这五个函数，请在你的程序中包含 EgeInput.h
+
+#include "EgeInput.h"
+
+并且将 EgeInput.cpp 与你得源代码放在同一个目录下面。
+如果你使用CMake编译，还需要将 EgeInput.cpp 加入到
+CMakeListsfiles.txt 中
+
+change log 2024/12/03
+
+原作者在 EgeInput.cpp 中错误地将使用命名空间 ege 写为定义命名空间 ege ，造成了函数不可用，现已修改。
