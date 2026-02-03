@@ -5,10 +5,18 @@ project(WhightDrawingBoard VERSION 1.0.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# 手动设置工具链
-set(CMAKE_C_COMPILER "C:/mingw64/bin/gcc.exe")
-set(CMAKE_CXX_COMPILER "C:/mingw64/bin/g++.exe")
-set(CMAKE_MAKE_PROGRAM "C:/mingw64/bin/mingw32-make.exe")
+# 自动查找工具链
+find_program(CMAKE_C_COMPILER gcc)
+find_program(CMAKE_CXX_COMPILER g++)
+find_program(CMAKE_MAKE_PROGRAM mingw32-make)
+
+if(NOT CMAKE_C_COMPILER OR NOT CMAKE_CXX_COMPILER OR NOT CMAKE_MAKE_PROGRAM)
+    message(FATAL_ERROR "无法找到编译器或 make 程序，请确保 MinGW 已安装并添加到 PATH 环境变量中")
+endif()
+
+message(STATUS "C 编译器: ${CMAKE_C_COMPILER}")
+message(STATUS "C++ 编译器: ${CMAKE_CXX_COMPILER}")
+message(STATUS "Make 程序: ${CMAKE_MAKE_PROGRAM}")
 
 # 编译选项
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -static-libgcc -static-libstdc++")
